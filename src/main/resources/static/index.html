@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TechSupport — Iniciar Sesión</title>
+    <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<section class="login-wrap">
+    <div class="login-card">
+        <h1>TechSupport</h1>
+        <p>Ingresa tus credenciales. El sistema te llevará automáticamente a tu panel según tu rol.</p>
+        <div id="loginError" class="alert err hidden"></div>
+        <form id="loginForm" class="grid">
+            <div>
+                <label for="loginUser">Usuario</label>
+                <input id="loginUser" required autocomplete="username" placeholder="Ej: richard.parker o emily.johnson" />
+            </div>
+            <div>
+                <label for="loginPass">Contraseña</label>
+                <input id="loginPass" type="password" required autocomplete="current-password" placeholder="Contraseña" />
+            </div>
+            <button type="submit">Iniciar sesión</button>
+        </form>
+    </div>
+</section>
+<script src="/app.js"></script>
+<script>initLogin();</script>
+</body>
+</html>

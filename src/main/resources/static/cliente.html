@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TechSupport — Portal del Cliente</title>
+    <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<header class="hdr-customer">
+    <div class="brand">TechSupport — Portal del Cliente</div>
+    <div class="user-bar">
+        <span id="userName"></span>
+        <span id="userRole" class="badge role-badge"></span>
+        <button class="secondary small" onclick="loadDashboard()">Actualizar</button>
+        <button class="danger small" onclick="logout()">Salir</button>
+    </div>
+</header>
+
+<main>
+    <div id="globalAlert" class="alert hidden"></div>
+
+    <div class="card">
+        <h2>Registrar nuevo ticket</h2>
+        <form id="createTicketForm" class="grid">
+            <div class="grid grid-2">
+                <div>
+                    <label for="newTitle">Título del problema</label>
+                    <input id="newTitle" required placeholder="Ej: No puedo ingresar a mi correo" />
+                </div>
+                <div class="grid grid-2">
+                    <div><label for="newCat">Categoría</label><select id="newCat" required></select></div>
+                    <div><label for="newPri">Prioridad</label><select id="newPri" required></select></div>
+                </div>
+            </div>
+            <div>
+                <label for="newDesc">Descripción detallada</label>
+                <textarea id="newDesc" required placeholder="Describe el problema y desde cuándo ocurre..."></textarea>
+            </div>
+            <div><button type="submit">Crear ticket</button></div>
+        </form>
+    </div>
+
+    <div class="card">
+        <div class="row between" style="margin-bottom:10px;">
+            <h2 style="margin:0;">Mis tickets</h2>
+            <span id="ticketCount" class="meta"></span>
+        </div>
+        <div class="grid grid-4" style="margin-bottom:14px;">
+            <div><label for="fSearch">Buscar (#ID o título)</label><input id="fSearch" placeholder="Buscar..." /></div>
+            <div><label for="fStatus">Estado</label><select id="fStatus"></select></div>
+            <div><label for="fPriority">Prioridad</label><select id="fPriority"></select></div>
+            <div>
+                <label for="fSortBy">Ordenar por</label>
+                <select id="fSortBy">
+                    <option value="createdAt">Fecha creación</option>
+                    <option value="priority">Prioridad</option>
+                    <option value="status">Estado</option>
+                    <option value="id">ID</option>
+                </select>
+            </div>
+        </div>
+        <div class="row" style="margin-bottom:14px;">
+            <div style="width:140px;">
+                <select id="fSortDir"><option value="DESC">Descendente</option><option value="ASC">Ascendente</option></select>
+            </div>
+            <button onclick="loadTickets()">Filtrar</button>
+            <button class="secondary" onclick="clearFilters()">Limpiar</button>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr><th>#</th><th>Título</th><th>Categoría</th><th>Prioridad</th><th>Estado</th><th>Técnico</th><th>Horas</th><th></th></tr>
+                </thead>
+                <tbody id="ticketsBody"></tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<div id="detailModal" class="modal-backdrop hidden">
+    <div class="modal">
+        <div class="row between" style="margin-bottom:12px;">
+            <h2 id="dTitle" style="margin:0;"></h2>
+            <button class="secondary small" onclick="closeDetail()">Cerrar</button>
+        </div>
+        <div id="detailAlert" class="alert hidden"></div>
+        <div class="card" style="background:#f8fafc;">
+            <div class="row" style="margin-bottom:8px;">
+                <span id="dPriority" class="badge"></span>
+                <span id="dStatus" class="badge"></span>
+                <span id="dCategory" class="badge"></span>
+            </div>
+            <p id="dDesc" style="margin:8px 0;"></p>
+            <div id="dMeta" class="meta"></div>
+            <div id="dSolutionWrap" class="hidden" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);">
+                <strong>Solución registrada:</strong> <span id="dSolution"></span>
+            </div>
+        </div>
+        <div class="card">
+            <h3>Comentarios</h3>
+            <div id="commentsList"></div>
+            <form id="commentForm" style="margin-top:10px;">
+                <textarea id="commentText" required placeholder="Agrega información adicional sobre tu caso..."></textarea>
+                <button type="submit" class="small" style="margin-top:6px;">Enviar comentario</button>
+            </form>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+            <h3>Historial de estados</h3>
+            <div id="historyList"></div>
+        </div>
+    </div>
+</div>
+
+<script src="/app.js"></script>
+<script>initDashboard('CUSTOMER');</script>
+</body>
+</html>
