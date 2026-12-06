@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TechSupport — Panel del Técnico</title>
+    <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<header class="hdr-tech">
+    <div class="brand">TechSupport — Mi Bandeja de Técnico</div>
+    <div class="user-bar">
+        <span id="userName"></span>
+        <span id="userRole" class="badge role-badge"></span>
+        <button class="secondary small" onclick="loadDashboard()">Actualizar</button>
+        <button class="danger small" onclick="logout()">Salir</button>
+    </div>
+</header>
+
+<main>
+    <div id="globalAlert" class="alert hidden"></div>
+
+    <div class="card">
+        <div class="row between">
+            <div>
+                <h2 style="margin:0;">Mi carga activa actual</h2>
+                <div class="meta">Solo visualizas los tickets asignados directamente a ti.</div>
+            </div>
+            <div class="wl-count" id="myActiveCount">0</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="row between" style="margin-bottom:10px;">
+            <h2 style="margin:0;">Mis tickets asignados</h2>
+            <span id="ticketCount" class="meta"></span>
+        </div>
+        <div class="grid grid-4" style="margin-bottom:14px;">
+            <div><label for="fSearch">Buscar (#ID, título, cliente)</label><input id="fSearch" placeholder="Buscar..." /></div>
+            <div><label for="fStatus">Estado</label><select id="fStatus"></select></div>
+            <div><label for="fPriority">Prioridad</label><select id="fPriority"></select></div>
+            <div>
+                <label for="fSortBy">Ordenar por</label>
+                <select id="fSortBy">
+                    <option value="priority">Prioridad</option>
+                    <option value="createdAt">Fecha creación</option>
+                    <option value="status">Estado</option>
+                    <option value="hoursElapsed">Horas transcurridas</option>
+                    <option value="id">ID</option>
+                </select>
+            </div>
+        </div>
+        <div class="row" style="margin-bottom:14px;">
+            <div style="width:140px;">
+                <select id="fSortDir"><option value="ASC">Ascendente</option><option value="DESC">Descendente</option></select>
+            </div>
+            <button onclick="loadTickets()">Aplicar filtros</button>
+            <button class="secondary" onclick="clearFilters()">Limpiar</button>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr><th>#</th><th>Título</th><th>Categoría</th><th>Prioridad</th><th>Estado</th><th>Cliente</th><th>Horas</th><th></th></tr>
+                </thead>
+                <tbody id="ticketsBody"></tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<div id="detailModal" class="modal-backdrop hidden">
+    <div class="modal">
+        <div class="row between" style="margin-bottom:12px;">
+            <h2 id="dTitle" style="margin:0;"></h2>
+            <button class="secondary small" onclick="closeDetail()">Cerrar</button>
+        </div>
+        <div id="detailAlert" class="alert hidden"></div>
+        <div class="card" style="background:#f8fafc;">
+            <div class="row" style="margin-bottom:8px;">
+                <span id="dPriority" class="badge"></span>
+                <span id="dStatus" class="badge"></span>
+                <span id="dCategory" class="badge"></span>
+            </div>
+            <p id="dDesc" style="margin:8px 0;"></p>
+            <div id="dMeta" class="meta"></div>
+            <div id="dSolutionWrap" class="hidden" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);">
+                <strong>Solución registrada:</strong> <span id="dSolution"></span>
+            </div>
+        </div>
+
+        <div id="staffActions" class="card">
+            <h3>Actualizar avance del ticket</h3>
+            <div class="row">
+                <div style="flex:1;">
+                    <label for="statusSelect">Nuevo estado</label>
+                    <select id="statusSelect" onchange="toggleSolutionBox()"></select>
+                </div>
+                <div style="align-self:flex-end;">
+                    <button class="small" onclick="updateStatus()">Guardar estado</button>
+                </div>
+            </div>
+            <div id="solutionInputWrap" class="hidden" style="margin-top:10px;">
+                <label for="solutionInput">Solución aplicada (obligatoria para Resolver)</label>
+                <textarea id="solutionInput" placeholder="Explica cómo resolviste el incidente..."></textarea>
+            </div>
+            <div style="margin-top:10px;">
+                <label for="statusDetailInput">Detalle opcional para el historial</label>
+                <input id="statusDetailInput" placeholder="Ej: Diagnóstico completado en sitio" />
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Comentarios y notas internas</h3>
+            <div id="commentsList"></div>
+            <form id="commentForm" style="margin-top:10px;">
+                <textarea id="commentText" required placeholder="Escribe un comentario o nota técnica..."></textarea>
+                <div class="checkbox-row">
+                    <input id="commentInternal" type="checkbox" />
+                    <label for="commentInternal" style="margin:0;">Nota interna (oculta para el cliente)</label>
+                </div>
+                <button type="submit" class="small" style="margin-top:6px;">Enviar comentario</button>
+            </form>
+        </div>
+
+        <div class="card" style="margin-bottom:0;">
+            <h3>Historial de estados</h3>
+            <div id="historyList"></div>
+        </div>
+    </div>
+</div>
+
+<script src="/app.js"></script>
+<script>initDashboard('TECHNICIAN');</script>
+</body>
+</html>
